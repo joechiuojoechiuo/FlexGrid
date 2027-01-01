@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FlexGrid 雙面讀碼</title>
+<style>*{box-sizing:border-box}body{font:17px/1.7 system-ui,sans-serif;background:#f4f6f7;color:#172e42;max-width:580px;padding:24px;margin:auto}h1{font-size:30px}small{color:#00716e;letter-spacing:2px}div{display:flex;gap:8px;margin:18px 0}button,select{cursor:pointer;background:white;border:1px solid #c7d8df;border-radius:9px;font:inherit;padding:10px;color:inherit;flex:1}#bars{background:#f0e359;padding:14px;border-radius:12px}#bars button{height:100px;font-weight:bold;border:0}article{padding:18px;background:#163448;color:white;border-radius:10px;font-size:19px}select{width:100%;margin-top:20px}</style>
+<small>FLEXGRID　/　DUPLEX</small><h1>雙面色碼定位</h1>
+沿同一邊從角落開始，每五條一組。選一組依序輸入，任一方向皆可。黃底不計。點已填的色條可修改。
+<div id="bars"></div><div id="add"></div><div><button id="undo">退一格</button><button id="flip">反向</button><button id="clear">清空</button></div><article id="res" aria-live="polite"></article>
+<select id="examples" aria-label="範例"></select>
+<p>座標對應第 3 條色條的中心。相鄰組應在同一軸上相差 10 mm。單條誤讀會被拒絕，多條誤讀或分組錯位仍可能通過，請交叉核對。</p>
+<script>
+const words=["01122", "01212", "01221", "02112", "02121", "02211", "10122", "10212", "10221", "11022", "11202", "12012", "12102", "20112", "00012", "00021", "00102", "00111", "00120", "00201", "00210", "00222", "01002", "01011", "01020", "01101", "02001", "02022", "02202", "10002", "10011", "20022"], $=id=>document.getElementById(id),color=['#4FAFD9','#C4001A','#269553'],names=['藍','紅','綠'],nameOf=i=>i<21?'X '+10*i+' mm':'Y '+10*(i-21)+' mm';
+let a=[];
+function button(box,t,fn,k){let b=document.createElement('button');b.textContent=t;b.onclick=fn;if(k!=null){b.style.background=color[k];b.style.color=k?'white':'#082139'}$(box).append(b)}
+function show(){
+ $('bars').replaceChildren();
+ for(let i=0;i<5;i++)button('bars',names[a[i]]||'·',()=>{if(i<a.length){a[i]=(a[i]+1)%3;show()}},a[i]);
+ let v=a.join(''),j=words.indexOf(v),i=j<0?words.indexOf([...v].reverse().join('')):j;
+ $('res').textContent=a.length<5?'已輸入 '+a.length+' / 5':i<0?'檢查未通過，請重讀五條色碼。':nameOf(i)+'　沿讀取方向座標'+(j<0?'遞減':'遞增');
+ $('examples').value='';
+}
+names.forEach((n,i)=>button('add',n,()=>{if(a.length<5)a.push(i);show()},i));
+$('undo').onclick=()=>{a.pop();show()};$('flip').onclick=()=>{a.reverse();show()};$('clear').onclick=()=>{a=[];show()};
+$('examples').add(new Option('載入座標範例','')); words.forEach((w,i)=>$('examples').add(new Option(nameOf(i),w)));
+$('examples').onchange=e=>{a=[...e.target.value].map(Number);show()};show();
+</script></html>
