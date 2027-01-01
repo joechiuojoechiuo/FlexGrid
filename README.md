@@ -4,7 +4,7 @@
 
 我用四色 PLA 印了一片雙面網格，拿兩件金屬零件、24 項尺寸做對照。重拍後，FlexGrid 的平均絕對誤差是 **0.243 mm**，手邊的切割墊是 **0.207 mm**。切割墊小贏了一點。下一步，我想試試把網格直接蓋在零件上。
 
-[下載完整專案](https://github.com/joechiuojoechiuo/FlexGrid/archive/refs/heads/main.zip) · [STEP 和 3MF](hardware/) · [24 項數據](data/measurements.csv) · [量測工具](tools/)
+[下載完整專案](https://github.com/joechiuojoechiuo/FlexGrid/archive/refs/heads/main.zip) · [STEP 和 3MF](hardware/) · [24 項數據](data/measurements.csv) · [量測工具](tools/) · [開發小記](STORY.md)
 
 ![第一輪實拍，階梯軸和缺口孔板放在雙面網格上](photos/overview.jpg)
 
@@ -60,6 +60,8 @@
 
 ## 自己試一次
 
+> **試印可以，關鍵尺寸還是請卡尺出場 XD**　這是實驗原型，文中的誤差只代表這次測試。加工、列印或裝配前，請自行複核尺寸和間隙。涉及承重或人身安全的用途，請勿只靠照片估值做決定。
+
 1. 從 [列印檔](hardware/) 選 Duplex_Test 試片或 Duplex_200 全版。提供 STEP 和 Bambu Studio 3MF。試片外形 70 × 80 mm，全版 220 × 120 mm。用 X1C、0.4 mm 噴嘴、0.20 mm 層高、四色 PLA，平放、100% 比例，確認材料及換色設定後重新切片。
 2. 將網格攤平，先核對印後基準距離。下載整包並解壓，用瀏覽器開啟 [FlexGrid.html](tools/FlexGrid.html)。X 軸水平，從左上順時針點選量測區四角的基準筋中心交點，避開外框和隔離孔。再點同平面兩點，用另一已知長度核對。
 3. 格距為 3.5、5、6.5 mm，見[中心線座標](data/coordinates.csv)。雙面齊平的色條每五條一組，組中心相隔 10 mm。從角落分組，在 [Decode.html](tools/Decode.html) 手動輸入 BRRGG 可試讀 X 軸 0 mm。藍、紅、綠代表 0、1、2，五位相加須能被 3 整除。正確分組可檢出單一錯色，無法自動更正。建議連讀兩組核對[碼表](data/Codes.csv)。
@@ -71,4 +73,5 @@
 固定手機、焦段和孔板，依序拍攝切割墊墊底、FlexGrid 墊底、FlexGrid 貼頂三種情況。每組重新放置五次，先估算孔中心到同一側板邊的距離，再和卡尺推算的距離比較。記錄有幾次能看清孔邊和板邊，以及各次的偏差。貼頂時檢查翹起與 0.60 mm 厚度造成的殘餘高差。
 
 如果能拍幾張照片就請 AI 協助畫 CAD，你最想替哪個零件做外殼或支架？
+
 
